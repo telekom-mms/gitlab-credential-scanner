@@ -13,9 +13,7 @@ COPY templates ./templates/.
 # install python3, python3-venv, and the required python packages in a virtual environment
 RUN set -eux; \
   apt-get update && \
-  apt-get install -y --no-install-recommends \
-  python3=3.13.5-1 \
-  python3-venv=3.13.5-1 && \
+  apt-get install -y --no-install-recommends python3 python3-venv && \
   apt-get clean all && \
   rm -rf /var/lib/apt/lists/* && \
   python3 -m venv .venv && \
