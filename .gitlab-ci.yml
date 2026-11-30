@@ -26,8 +26,12 @@ scan:
 build:
   <<: *docker-login
   stage: build
+  variables:
+    KICS_IMAGE_HASH: "sha256:8aa48bba6585fcfb5e38b331d8be173e5adf868f00078cf50ff787ea475a466f"
   script:
-    - docker build -t $CI_REGISTRY_IMAGE:${CI_COMMIT_REF_SLUG} .
-    - docker push $CI_REGISTRY_IMAGE:${CI_COMMIT_REF_SLUG}
+    - KICS_VERSION=$(podman run --entrypoint kics kmarx/kics@sha256:58f06d8e6f80c8bfce4bfc6668d9dcbe54e2d35e4605f059160dc2140a9dc727 version \
+      | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
+    - docker build -t $CI_REGISTRY_IMAGE:${KICS_VERSION}-alpine --build-arg KICS_VERSION=${KICS_VERSION} --build-arg KICS_IMAGE_HASH=${KICS_IMAGE_HASH} .
+    - docker push $CI_REGISTRY_IMAGE:${KICS_VERSION}-alpine
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule"
