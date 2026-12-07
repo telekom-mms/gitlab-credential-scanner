@@ -1,5 +1,5 @@
 # use the official kics image as basis image
-FROM checkmarx/kics:v2.2.1-debian@sha256:58f06d8e6f80c8bfce4bfc6668d9dcbe54e2d35e4605f059160dc2140a9dc727
+FROM checkmarx/kics:v2.2.3-debian@sha256:e63d4b44a36efc4b232631fe759aa94fa16d08e82979f6f87ad87a1d8e457abe
 
 WORKDIR /
 
@@ -14,8 +14,8 @@ COPY templates ./templates/.
 RUN set -eux; \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-  python3=3.13.5-1 \
-  python3-venv=3.13.5-1 && \
+  python3=3.11.2-1+b1 \
+  python3-venv=3.11.2-1+b1 && \
   apt-get clean all && \
   rm -rf /var/lib/apt/lists/* && \
   python3 -m venv .venv && \
