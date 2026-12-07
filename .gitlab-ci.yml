@@ -27,7 +27,7 @@ build:
   <<: *docker-login
   stage: build
   variables:
-    KICS_IMAGE_HASH: "sha256:8aa48bba6585fcfb5e38b331d8be173e5adf868f00078cf50ff787ea475a466f"
+    KICS_IMAGE_HASH: "sha256:a92e4214a9c20a42d08330de7cf993944ccc7c1520c427dc43812bf4708b933c"
   script:
     - KICS_VERSION=$(docker run --entrypoint kics "checkmarx/kics@${KICS_IMAGE_HASH}" version | grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+')
     - docker build -t $CI_REGISTRY_IMAGE:${KICS_VERSION}-alpine --build-arg KICS_IMAGE_HASH=${KICS_IMAGE_HASH} .
